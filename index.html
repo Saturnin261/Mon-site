@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ma première page</title>
+
+    <style>
+        .card {
+            background: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        .photo {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: dodgerblue;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: royalblue;
+        }
+
+        .input {
+            width: 90%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+            font-size: 16px;
+        }
+
+        .resultat {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>Bienvenue !</h1>
+        <p>Ceci est ma première interface moderne.</p>
+
+        <img src="image.jpg" class="photo">
+
+        <!-- Exercice bouton bonjour -->
+        <button onclick="direBonjour()" class="btn">Clique ici</button>
+
+        <br><br>
+
+        <!-- Exercice afficher texte -->
+        <input id="champ" type="text" placeholder="Écris quelque chose..." class="input">
+
+        <button onclick="afficherTexte()" class="btn">Afficher le texte</button>
+
+        <p id="resultat" class="resultat"></p>
+
+        <!-- EXERCICE 7 : CONVERTISSEUR ×2 -->
+        <hr><br>
+        <h2>Convertisseur × 2</h2>
+
+        <input id="nombre" type="number" placeholder="Entrez un nombre" class="input">
+
+        <button onclick="convertir()" class="btn">Convertir</button>
+
+        <p id="resultatConversion" class="resultat"></p>
+
+    </div>
+
+    <script>
+        function direBonjour() {
+            alert("Super ! Tu progresses très vite !");
+        }
+
+        function afficherTexte() {
+            let texte = document.getElementById("champ").value;
+            document.getElementById("resultat").innerText = "Tu as écrit : " + texte;
+        }
+
+        // ✅ EXERCICE 7 : CONVERTISSEUR ×2
+        function convertir() {
+            let n = document.getElementById("nombre").value;
+
+            if (n === "") {
+                alert("Veuillez entrer un nombre !");
+                return;
+            }
+
+            let resultat = n * 2;
+
+            document.getElementById("resultatConversion").innerText =
+                "Résultat : " + resultat;
+        }
+    </script>
+
+</body>
+</html>
